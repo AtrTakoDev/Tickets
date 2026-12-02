@@ -49,7 +49,10 @@ router.get('/comprarboleto/:id', (req, res) => {
         })
 })
 
-module.exports = router;
+router.get('/graciasCompra', (req, res) => {
+    res.render('pages/graciasCompra')
+})
+
 router.post('/guardarCompra', (req, res) => {
     var idEvento = Number(req.body.id_evento)
     var cantidad = Number(req.body.cantidad)
@@ -132,7 +135,7 @@ router.post('/guardarCompra', (req, res) => {
         })
         .then(() => {
             console.log('Se registró la compra')
-            res.send('Compra realizada correctamente. Boletos: ' + cantidad + ' - Total: $' + total.toFixed(2) + ' MXN <br><a href="/paginaeventos">Volver a eventos</a>')
+            res.redirect('/graciasCompra')
         })
         .catch((e) => {
             console.log("Error al registrar la compra:" + " " + e)
@@ -143,3 +146,5 @@ router.post('/guardarCompra', (req, res) => {
             }
         })
 })
+
+module.exports = router;
