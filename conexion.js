@@ -1,8 +1,5 @@
 var sequelize = require('sequelize');
-var productoModelo = require('./models/producto');
-
-//Contraseña de la BD
-//GAGjLIfye3N6ITVn
+var eventoModelo = require('./models/evento');
 
 const conexion = new sequelize('tickets','4Le7w83Snquz68J.root','GAGjLIfye3N6ITVn',{
     host: 'gateway01.us-east-1.prod.aws.tidbcloud.com',
@@ -18,7 +15,7 @@ const conexion = new sequelize('tickets','4Le7w83Snquz68J.root','GAGjLIfye3N6ITV
 
 const evento = eventoModelo(conexion);
 
-conexion.authenticate()
+conexion.sync({force:false})
     .then(() => {
         console.log('Conexion exitosa a la BD');
     })
