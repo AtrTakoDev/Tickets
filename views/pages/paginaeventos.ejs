@@ -21,7 +21,9 @@
                         <p>Fecha: <%= evento.fecha %></p>
                         <p>Boletos disponibles: <%= evento.boletos_disponibles %></p>
                         <h5>$<%= evento.precio %> MXN</h5>
-                        <a href="/compra/<%= evento.id_evento %>" class="btn btn-primary">Comprar boletos</a>
+                        <a href="/comprarboleto/<%= evento.id_evento %>" class="btn btn-primary">
+                            Comprar boletos
+                        </a>
                     </div>
                 </div>
             </div>

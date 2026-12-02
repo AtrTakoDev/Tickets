@@ -9,10 +9,102 @@
 
 <main class="container mt-5">
 
+    <h1 class="text-center my-4">Comprar boletos</h1>
+
+    <% if(eventos.length == 0){ %>
+        <p class="text-center">Evento no encontrado</p>
+    <% } %>
+
+    <% eventos.forEach(function(evento){ %>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+
+                        <h3 class="card-title"><%= evento.nombre %></h3>
+
+                        <p><%= evento.descripcion %></p>
+                        <p>Artista: <%= evento.artista %></p>
+                        <p>Lugar: <%= evento.lugar %></p>
+                        <p>Fecha: <%= evento.fecha.toLocaleString('es-MX') %></p>
+                        <p>Boletos disponibles: <%= evento.boletos_disponibles %></p>
+
+                        <h4>$<%= evento.precio %> MXN por boleto</h4>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+
+                        <h3>Información de compra</h3>
+
+                        <% if(evento.boletos_disponibles > 0){ %>
+
+                            <form action="/guardarCompra" method="post">
+
+                                <input type="hidden" name="id_evento" value="<%= evento.id_evento %>">
+                                <input type="hidden" id="precio" value="<%= evento.precio %>">
+
+                                <label for="cantidad">Cantidad de boletos:</label>
+                                <input type="number" class="form-control" name="cantidad" id="cantidad"
+                                       min="1" max="<%= evento.boletos_disponibles %>"
+                                       value="1" oninput="calcularTotal()" required/>
+
+                                <br/>
+
+                                <label for="nombre">Nombre completo:</label>
+                                <input type="text" class="form-control" name="nombre" id="nombre" required/>
+
+                                <br/>
+
+                                <label for="correo">Correo electrónico:</label>
+                                <input type="email" class="form-control" name="correo" id="correo" required/>
+
+                                <br/>
+
+                                <label for="total">Total a pagar (MXN):</label>
+                                <input type="text" class="form-control" id="total"
+                                       value="<%= evento.precio %>" readonly/>
+
+                                <br/>
+
+                                <button type="submit" class="btn btn-primary w-100">Confirmar compra</button>
+
+                            </form>
+
+                        <% }else{ %>
+
+                            <p>No hay boletos disponibles</p>
+
+                        <% } %>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    <% }); %>
+
 </main>
 <footer class="footer mt-auto py-3 bg-light">
     <%- include('../secciones/footer'); %>
 </footer>
+
+<script>
+    function calcularTotal(){
+        var cantidad = document.getElementById("cantidad").value;
+        var precio = document.getElementById("precio").value;
+        var total = cantidad * precio;
+
+        document.getElementById("total").value = total.toFixed(2);
+    }
+</script>
 
 </body>
 </html>
