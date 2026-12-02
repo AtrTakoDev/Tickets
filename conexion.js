@@ -1,5 +1,7 @@
 var sequelize = require('sequelize');
 var eventoModelo = require('./models/evento');
+var usuarioModelo = require('./models/usuario');
+var compraModelo = require('./models/compra');
 
 const conexion = new sequelize('tickets', '23p4NyShMjTWrKo.root', 'F0Z9tH62wCZRq4ap', {
     host: 'gateway01.us-east-1.prod.aws.tidbcloud.com',
@@ -14,6 +16,8 @@ const conexion = new sequelize('tickets', '23p4NyShMjTWrKo.root', 'F0Z9tH62wCZRq
 });
 
 const evento = eventoModelo(conexion);
+const usuario = usuarioModelo(conexion);
+const compra = compraModelo(conexion);
 
 conexion.sync({force:false})
     .then(() => {
@@ -24,5 +28,8 @@ conexion.sync({force:false})
     })
 
 module.exports = {
-    evento
+    conexion,
+    evento,
+    usuario,
+    compra
 }
