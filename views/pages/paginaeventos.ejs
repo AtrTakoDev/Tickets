@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <div class="row">
+        <% eventos.forEach(function(evento){ %>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title"><%= evento.nombre %></h5>
+                        <p class="card-text"><%= evento.descripcion %></p>
+                        <p>Artista: <%= evento.artista %></p>
+                        <p>Lugar: <%= evento.lugar %></p>
+                        <p>Fecha: <%= evento.fecha %></p>
+                        <p>Boletos disponibles: <%= evento.boletos_disponibles %></p>
+                        <h5>$<%= evento.precio %> MXN</h5>
+                        <a href="/compra/<%= evento.id_evento %>" class="btn btn-primary">Comprar boletos</a>
+                    </div>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+
+</main>
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>

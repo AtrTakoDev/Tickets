@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <h1 class="text-center my-4">Administración</h1>
+
+    <div class="card mx-auto" style="width: 25rem;">
+        <div class="card-body">
+
+            <form action="/administracion" method="POST">
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" name="password" id="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>

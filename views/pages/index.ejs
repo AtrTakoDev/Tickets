@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+    <br/>
+    <h1 class="text-center mb-4">Bienvenido a Tickets+</h1>
+    <p>Encuentra tus próximos eventos con los mejores descuentos</p>
+    <p>Tenemos presencia en todo el país junto con los mejores estadios y eventos deportivos y musicales</p>
+
+    <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="/img/arenacdmx.jpg" class="d-block w-100" alt="Arena Ciudad de México">
+            </div>
+
+            <div class="carousel-item">
+                <img src="/img/gnp.jpg" class="d-block w-100" alt="Estadio GNP Seguros">
+            </div>
+
+            <div class="carousel-item">
+                <img src="/img/pdd.jpg" class="d-block w-100" alt="Palacio de los Deportes">
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+
+</main>
+
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>
