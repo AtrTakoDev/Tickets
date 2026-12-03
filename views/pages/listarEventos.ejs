@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <h1 class="text-center my-4">Administración de eventos</h1>
+
+    <div class="row mt-5">
+        <div class="col-12">
+
+            <a class="btn btn-primary"
+               href="/insertarEvento">Nuevo evento</a>
+
+            <a class="btn btn-secondary"
+               href="/oppadmin">Regresar</a>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Listado de eventos</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <td>ID</td>
+                                    <td>Nombre</td>
+                                    <td>Descripción</td>
+                                    <td>Artista</td>
+                                    <td>Lugar</td>
+                                    <td>Fecha</td>
+                                    <td>Boletos</td>
+                                    <td>Precio</td>
+                                    <td>Editar</td>
+                                    <td>Eliminar</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <%
+                                    eventos.forEach(evento => {
+                                %>
+                                <tr class="align-middle">
+                                    <td><%= evento.id_evento %></td>
+                                    <td><%= evento.nombre %></td>
+                                    <td><%= evento.descripcion %></td>
+                                    <td><%= evento.artista %></td>
+                                    <td><%= evento.lugar %></td>
+                                    <td><%= evento.fecha %></td>
+                                    <td><%= evento.boletos_disponibles %></td>
+                                    <td>$<%= evento.precio %></td>
+                                    <td>
+                                        <a class="btn btn-warning"
+                                           href="/buscarEvento/<%= evento.id_evento %>">Editar</a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-danger"
+                                           href="/eliminarEvento/<%= evento.id_evento %>">Eliminar</a>
+                                    </td>
+                                </tr>
+                                <%
+                                    });
+                                %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>

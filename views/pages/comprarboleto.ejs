@@ -28,7 +28,7 @@
                         <p><%= evento.descripcion %></p>
                         <p>Artista: <%= evento.artista %></p>
                         <p>Lugar: <%= evento.lugar %></p>
-                        <p>Fecha: <%= evento.fecha.toLocaleString('es-MX') %></p>
+                        <p>Fecha: <%= evento.fecha %></p>
                         <p>Boletos disponibles: <%= evento.boletos_disponibles %></p>
 
                         <h4>$<%= evento.precio %> MXN por boleto</h4>
@@ -102,9 +102,8 @@
         var precio = document.getElementById("precio").value;
         var total = cantidad * precio;
 
-        document.getElementById("total").value = total.toFixed(2);
+        document.getElementById("total").value = total;
     }
 </script>
-
 </body>
 </html>

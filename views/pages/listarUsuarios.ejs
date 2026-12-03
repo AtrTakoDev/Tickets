@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <h1 class="text-center my-4">Administración de usuarios</h1>
+
+    <div class="row mt-5">
+        <div class="col-2"></div>
+        <div class="col-8">
+
+            <a class="btn btn-primary"
+               href="/insertarUsuario">Nuevo usuario</a>
+
+            <a class="btn btn-secondary"
+               href="/oppadmin">Regresar</a>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Listado de usuarios</h2>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <td>ID</td>
+                                <td>Nombre</td>
+                                <td>Correo</td>
+                                <td>Editar</td>
+                                <td>Eliminar</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <%
+                                usuarios.forEach(usuario => {
+                            %>
+                            <tr class="align-middle">
+                                <td><%= usuario.id_usuario %></td>
+                                <td><%= usuario.nombre %></td>
+                                <td><%= usuario.correo %></td>
+                                <td>
+                                    <a class="btn btn-warning"
+                                       href="/buscarUsuario/<%= usuario.id_usuario %>">Editar</a>
+                                </td>
+                                <td>
+                                    <a class="btn btn-danger"
+                                       href="/eliminarUsuario/<%= usuario.id_usuario %>">Eliminar</a>
+                                </td>
+                            </tr>
+                            <%
+                                });
+                            %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>

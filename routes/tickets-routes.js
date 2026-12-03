@@ -1,5 +1,5 @@
 var router = require('express').Router();
-var {conexion, evento, usuario, compra} = require('../conexion')
+var {evento, usuario, compra} = require('../conexion')
 
 var passwordAdmin = 'admin123';
 
@@ -54,65 +54,54 @@ router.get('/graciasCompra', (req, res) => {
 })
 
 router.post('/guardarCompra', (req, res) => {
-    var idEvento = Number(req.body.id_evento)
+    var idEvento = req.body.id_evento
     var cantidad = Number(req.body.cantidad)
-    var nombre = String(req.body.nombre || '').trim()
-    var correo = String(req.body.correo || '').trim()
+    var nombre = req.body.nombre
+    var correo = req.body.correo
 
-    if (!Number.isInteger(idEvento) || idEvento < 1 || !Number.isInteger(cantidad) || cantidad < 1 || nombre === '' || correo.indexOf('@') === -1) {
+    if (!Number.isInteger(cantidad) || cantidad < 1 || !nombre || !correo) {
         return res.status(400).send('Datos de compra no válidos')
     }
+    evento.findAll({
+        where: {
+            id_evento: idEvento
+        }
+    })
+        .then((eventos) => {
+            if (eventos.length === 0) {
+                return res.send('El evento no existe')
+            }
+            var eventoComprado = eventos[0]
 
-    var idUsuario
-    var eventoComprado
-    var total
-
-    conexion.transaction()
-        .then((t) => {
+            if (cantidad > eventoComprado.boletos_disponibles) {
+                return res.send('No hay suficientes boletos disponibles')
+            }
+            var total = cantidad * eventoComprado.precio
             return usuario.findAll({
                 where: {
                     correo: correo
-                },
-                transaction: t
+                }
             })
                 .then((usuarios) => {
                     if (usuarios.length > 0) {
                         return usuarios[0].id_usuario
-                    }
-                    return usuario.create({ nombre: nombre, correo: correo }, { transaction: t })
-                        .then((nuevo) => {
-                            return nuevo.id_usuario
+                    } else {
+                        return usuario.create({
+                            nombre: nombre,
+                            correo: correo
                         })
-                })
-                .then((id) => {
-                    idUsuario = id
-                    return evento.findAll({
-                        where: {
-                            id_evento: idEvento
-                        },
-                        transaction: t,
-                        lock: t.LOCK.UPDATE
-                    })
-                })
-                .then((eventos) => {
-                    if (eventos.length === 0) {
-                        var errorEvento = new Error('El evento no existe')
-                        errorEvento.controlado = true
-                        throw errorEvento
+                            .then((nuevo) => {
+                                return nuevo.id_usuario
+                            })
                     }
-                    eventoComprado = eventos[0]
-                    if (eventoComprado.boletos_disponibles < cantidad) {
-                        var errorBoletos = new Error('No hay suficientes boletos disponibles')
-                        errorBoletos.controlado = true
-                        throw errorBoletos
-                    }
-                    total = Number((cantidad * eventoComprado.precio).toFixed(2))
+                })
+                .then((idUsuario) => {
                     return compra.create({
                         id_usuario: idUsuario,
                         id_evento: idEvento,
                         cantidad: cantidad,
                         total: total
-                    }, { transaction: t })
+                    })
                 })
                 .then(() => {
                     return evento.update({
@@ -120,31 +109,28 @@ router.post('/guardarCompra', (req, res) => {
                     }, {
                         where: {
                             id_evento: idEvento
-                        },
-                        transaction: t
+                        }
                     })
                 })
                 .then(() => {
-                    return t.commit()
+                    console.log('Se registró la compra')
+                    res.redirect('/graciasCompra')
                 })
-                .catch((e) => {
-                    return t.rollback().then(() => {
-                        throw e
-                    })
-                })
-        })
-        .then(() => {
-            console.log('Se registró la compra')
-            res.redirect('/graciasCompra')
         })
         .catch((e) => {
-            console.log("Error al registrar la compra:" + " " + e)
-            if (e.controlado) {
-                res.status(400).send(e.message)
-            } else {
-                res.status(500).send('Error al registrar la compra')
-            }
+            console.log("Error al registrar la compra:" + " "+e)
+            res.status(500).send('Error al registrar la compra')
         })
+})
+
+router.get('/listarCompras', (req, res) => {
+    res.render('pages/listarCompras')
+})
+router.get('/listarEventos', (req, res) => {
+    res.render('pages/listarEventos')
+})
+router.get('/listarUsuarios', (req, res) => {
+    res.render('pages/listarUsuarios')
 })
 
 module.exports = router;

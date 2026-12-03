@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <h1 class="text-center my-4">Administración de compras</h1>
+
+    <div class="row mt-5">
+        <div class="col-12">
+
+            <a class="btn btn-primary"
+               href="/insertarCompra">Nueva compra</a>
+
+            <a class="btn btn-secondary"
+               href="/oppadmin">Regresar</a>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Listado de compras</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <td>ID Compra</td>
+                                    <td>ID Usuario</td>
+                                    <td>ID Evento</td>
+                                    <td>Cantidad</td>
+                                    <td>Total</td>
+                                    <td>Fecha de compra</td>
+                                    <td>Editar</td>
+                                    <td>Eliminar</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <%
+                                    compras.forEach(compra => {
+                                %>
+                                <tr class="align-middle">
+                                    <td><%= compra.id_compra %></td>
+                                    <td><%= compra.id_usuario %></td>
+                                    <td><%= compra.id_evento %></td>
+                                    <td><%= compra.cantidad %></td>
+                                    <td>$<%= compra.total %></td>
+                                    <td><%= compra.fecha_compra %></td>
+                                    <td>
+                                        <a class="btn btn-warning"
+                                           href="/buscarCompra/<%= compra.id_compra %>">Editar</a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-danger"
+                                           href="/eliminarCompra/<%= compra.id_compra %>">Eliminar</a>
+                                    </td>
+                                </tr>
+                                <%
+                                    });
+                                %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>

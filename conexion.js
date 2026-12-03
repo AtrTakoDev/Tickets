@@ -28,7 +28,6 @@ conexion.sync({force:false})
     })
 
 module.exports = {
-    conexion,
     evento,
     usuario,
     compra
