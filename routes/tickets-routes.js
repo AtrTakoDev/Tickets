@@ -147,4 +147,26 @@ router.post('/guardarCompra', (req, res) => {
         })
 })
 
+router.get('/listarEventos', (req, res) => {
+    evento.findAll()
+        .then((data) => {
+            res.render('pages/listarEventos', { eventos: data })
+        })
+        .catch((e) => {
+            console.log("Error en la consulta:" + " " + e)
+            res.status(500).send('Error en la consulta')
+        })
+})
+
+router.get('/listarCompras', (req, res) => {
+    compra.findAll()
+        .then((data) => {
+            res.render('pages/listarCompras', { compras: data })
+        })
+        .catch((e) => {
+            console.log("Error en la consulta:" + " " + e)
+            res.status(500).send('Error en la consulta')
+        })
+})
+
 module.exports = router;
