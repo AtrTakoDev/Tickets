@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <div class="row mt-5">
+        <div class="col-2"></div>
+
+        <div class="col-8">
+            <form action="/modificarCompra" method="post">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Modificar compra</h2>
+                    </div>
+
+                    <div class="card-body">
+
+                        <% compras.forEach(compra => { %>
+
+                            <label>ID Compra:</label>
+                            <input type="text" class="form-control"
+                                   name="id_compra"
+                                   value="<%= compra.id_compra %>" readonly>
+                            <br>
+
+                            <label>ID Usuario:</label>
+                            <input type="number" class="form-control"
+                                   name="id_usuario"
+                                   value="<%= compra.id_usuario %>"
+                                   min="1" required>
+                            <br>
+
+                            <label>ID Evento:</label>
+                            <input type="number" class="form-control"
+                                   name="id_evento"
+                                   value="<%= compra.id_evento %>"
+                                   min="1" required>
+                            <br>
+
+                            <label>Cantidad:</label>
+                            <input type="number" class="form-control"
+                                   name="cantidad"
+                                   value="<%= compra.cantidad %>"
+                                   min="1" required>
+                            <br>
+
+                            <label>Total:</label>
+                            <input type="number" class="form-control"
+                                   name="total"
+                                   value="<%= compra.total %>"
+                                   min="0" step="0.01" required>
+
+                        <% }); %>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <button type="submit" class="btn btn-primary">
+                            Guardar
+                        </button>
+
+                        <a href="/listarCompras" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="col-2"></div>
+    </div>
+
+</main>
+
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>

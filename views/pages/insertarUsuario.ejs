@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <div class="row mt-5">
+        <div class="col-2"></div>
+
+        <div class="col-8">
+            <form action="/guardarUsuario" method="post">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Insertar usuario</h2>
+                    </div>
+
+                    <div class="card-body">
+
+                        <label>Nombre:</label>
+                        <input type="text" class="form-control"
+                               name="nombre" required>
+                        <br>
+
+                        <label>Correo:</label>
+                        <input type="email" class="form-control"
+                               name="correo" required>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <button type="submit" class="btn btn-primary">
+                            Guardar
+                        </button>
+
+                        <a href="/listarUsuarios" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="col-2"></div>
+    </div>
+
+</main>
+
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>

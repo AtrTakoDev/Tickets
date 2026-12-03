@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <div class="row mt-5">
+        <div class="col-2"></div>
+
+        <div class="col-8">
+            <form action="/modificarEvento" method="post">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Modificar evento</h2>
+                    </div>
+
+                    <div class="card-body">
+
+                        <% eventos.forEach(evento => { %>
+
+                            <label>ID:</label>
+                            <input type="text" class="form-control"
+                                   name="id_evento"
+                                   value="<%= evento.id_evento %>" readonly>
+                            <br>
+
+                            <label>Nombre:</label>
+                            <input type="text" class="form-control"
+                                   name="nombre"
+                                   value="<%= evento.nombre %>" required>
+                            <br>
+
+                            <label>Artista:</label>
+                            <input type="text" class="form-control"
+                                   name="artista"
+                                   value="<%= evento.artista %>" required>
+                            <br>
+
+                            <label>Descripción:</label>
+                            <textarea class="form-control"
+                                      name="descripcion" required><%= evento.descripcion %></textarea>
+                            <br>
+
+                            <label>Lugar:</label>
+                            <input type="text" class="form-control"
+                                   name="lugar"
+                                   value="<%= evento.lugar %>" required>
+                            <br>
+
+                            <label>Fecha:</label>
+                            <input type="datetime-local" class="form-control"
+                                   name="fecha"
+                                   value="<%= evento.fecha.toLocaleString('sv-SE').replace(' ', 'T').slice(0, 16) %>" required>
+                            <br>
+
+                            <label>Boletos disponibles:</label>
+                            <input type="number" class="form-control"
+                                   name="boletos_disponibles"
+                                   value="<%= evento.boletos_disponibles %>"
+                                   min="0" required>
+                            <br>
+
+                            <label>Precio:</label>
+                            <input type="number" class="form-control"
+                                   name="precio"
+                                   value="<%= evento.precio %>"
+                                   min="0" step="0.01" required>
+
+                        <% }); %>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <button type="submit" class="btn btn-primary">
+                            Guardar
+                        </button>
+
+                        <a href="/listarEventos" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="col-2"></div>
+    </div>
+
+</main>
+
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>

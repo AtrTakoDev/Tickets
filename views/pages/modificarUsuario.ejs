@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<%- include('../secciones/menu'); %>
+
+<main class="container mt-5">
+
+    <div class="row mt-5">
+        <div class="col-2"></div>
+
+        <div class="col-8">
+            <form action="/modificarUsuario" method="post">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Modificar usuario</h2>
+                    </div>
+
+                    <div class="card-body">
+
+                        <% usuarios.forEach(usuario => { %>
+
+                            <label>ID:</label>
+                            <input type="text" class="form-control"
+                                   name="id_usuario"
+                                   value="<%= usuario.id_usuario %>" readonly>
+                            <br>
+
+                            <label>Nombre:</label>
+                            <input type="text" class="form-control"
+                                   name="nombre"
+                                   value="<%= usuario.nombre %>" required>
+                            <br>
+
+                            <label>Correo:</label>
+                            <input type="email" class="form-control"
+                                   name="correo"
+                                   value="<%= usuario.correo %>" required>
+
+                        <% }); %>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <button type="submit" class="btn btn-primary">
+                            Guardar
+                        </button>
+
+                        <a href="/listarUsuarios" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="col-2"></div>
+    </div>
+
+</main>
+
+<footer class="footer mt-auto py-3 bg-light">
+    <%- include('../secciones/footer'); %>
+</footer>
+
+</body>
+</html>
